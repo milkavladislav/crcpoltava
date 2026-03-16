@@ -4,60 +4,251 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CRC Poltava</title>
-  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var savedTheme = null;
+      var savedLanguage = null;
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      try {
+        savedTheme = localStorage.getItem("theme");
+        savedLanguage = localStorage.getItem("language");
+      } catch (error) {
+        savedTheme = null;
+        savedLanguage = null;
+      }
+      var theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : (systemDark ? "dark" : "light");
+      var language = savedLanguage === "en" ? "en" : "uk";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("lang", language);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
-  <header class="hero">
-    <h1>Християнська реформаторська церква</h1>
-    <p>Полтава · Сковороди 2В</p>
-    <p>Неділя — 11:00</p>
-    <a href="#contact" class="btn">Прийти на служіння</a>
-  </header>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/images/logo.png" alt="CRC Poltava" class="brand-logo">
+      </div>
 
-  <section class="about">
-    <h2>Про церкву</h2>
-    <iframe
-      width="560"
-      height="315"
-      src="https://www.youtube.com/embed/"
-      frameborder="0"
-      allowfullscreen>
-    </iframe>
-    <p>
-      Ми — Християнська реформаторська церква у Полтаві.
-      Наша мета — допомагати людям пізнати Бога та зростати у вірі.
-    </p>
-  </section>
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-  <section class="ministries">
-    <h2>Служіння</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Молодіжне служіння</h3>
-      </div>
-      <div class="card">
-        <h3>Домашні групи</h3>
-      </div>
-      <div class="card">
-        <h3>Підліткове служіння</h3>
-      </div>
-      <div class="card">
-        <h3>Worship</h3>
-      </div>
-      <div class="card">
-        <h3>Золотий вік</h3>
-      </div>
-    </div>
-  </section>
+      <div class="topbar-actions" id="site-menu">
+        <nav class="nav">
+          <a href="#about" data-i18n="navAbout">Про нас</a>
+          <a href="#ministries" data-i18n="navMinistries">Служіння</a>
+          <a href="#contact" data-i18n="navContact">Контакти</a>
+        </nav>
 
-  <section id="contact">
-    <h2>Контакти</h2>
-    <p>Полтава, Сковороди 2В</p>
-    <p>Телефон: 066 537 02 88</p>
-    <a href="https://youtube.com/@crc.poltava">YouTube</a>
-    <a href="https://instagram.com/crc.poltava">Instagram</a>
-  </section>
+        <button class="lang-toggle" type="button" aria-label="Перемкнути мову">
+          <span class="lang-toggle-label">EN</span>
+        </button>
 
-  <script src="script.js"></script>
+        <button class="theme-toggle" type="button" aria-label="Перемкнути тему">
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle-label">Темна тема</span>
+        </button>
+      </div>
+    </header>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Християнська реформаторська церква</p>
+        <h1 data-i18n="heroTitle">Місце, де можна пізнати Бога, знайти своїх людей і зростати у вірі.</h1>
+        <p class="hero-text" data-i18n="heroText">
+          Ми збираємося в Полтаві щонеділі, щоб поклонятися, слухати Боже Слово та
+          будувати живу спільноту навколо Євангелія.
+        </p>
+
+        <div class="hero-meta">
+          <div class="meta-card">
+            <span class="meta-label" data-i18n="metaAddress">Адреса</span>
+            <strong data-i18n="metaAddressValue">Сковороди 2В, Полтава</strong>
+          </div>
+
+          <div class="meta-card">
+            <span class="meta-label" data-i18n="metaService">Служіння</span>
+            <strong data-i18n="metaServiceValue">Неділя о 11:00</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" data-i18n="heroPrimary">Прийти на служіння</a>
+          <a href="#about" class="btn btn-secondary" data-i18n="heroSecondary">Дізнатися більше</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="assets/optimized/church-entrance.jpg" alt="Центральний вхід до церкви" class="hero-photo" fetchpriority="high">
+        <div class="hero-badge">Faith • Community • Hope</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="about section-grid" id="about">
+        <div class="section-copy">
+          <p class="section-tag" data-i18n="aboutTag">Про церкву</p>
+          <h2 data-i18n="aboutTitle">Спільнота з місією, баченням і любов'ю до людей.</h2>
+          <p data-i18n="aboutText1">
+            Християнська Реформаторська Церква була заснована 1998 року пастором
+            та єпископом об'єднання Олександром Біляком.
+          </p>
+          <p data-i18n="aboutText2">
+            Наше бачення — допомагати людям пізнати Христа, зростати у вірі та
+            бути частиною живої духовної сім'ї.
+          </p>
+          <p data-i18n="aboutText3">
+            Уже багато років ми проповідуємо Євангеліє, служимо людям і
+            запрошуємо кожного стати частиною церковної спільноти.
+          </p>
+        </div>
+
+        <div class="media-card">
+          <div class="video-frame pastor-video">
+            <iframe
+              src="https://www.youtube.com/embed/cGhBnnq2sbI"
+              title="Відео-привітання від пастора"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="media-caption" data-i18n="mediaCaption">
+            Тут буде коротке вітальне звернення пастора для нових гостей.
+          </p>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="section-heading">
+          <p class="section-tag" data-i18n="galleryTag">Галерея</p>
+          <h2 data-i18n="galleryTitle">Живі моменти нашої спільноти, служіння і простору церкви</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card-large">
+            <img src="assets/optimized/gallery-1.jpg" alt="Фото з життя церкви" class="gallery-image" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/optimized/gallery-2.jpg" alt="Фото служіння" class="gallery-image" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/optimized/gallery-3.jpg" alt="Фото спільноти" class="gallery-image" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/optimized/gallery-4.jpg" alt="Фото богослужіння" class="gallery-image" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-card gallery-card-wide">
+            <img src="assets/optimized/gallery-5.jpg" alt="Фото події в церкві" class="gallery-image" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="ministries" id="ministries">
+        <div class="section-heading">
+          <p class="section-tag" data-i18n="ministriesTag">Служіння</p>
+          <h2 data-i18n="ministriesTitle">Напрями життя церкви для різного віку та ритму життя</h2>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <img src="assets/optimized/ministry-youth.jpg" alt="Молодіжне служіння" class="card-image" loading="lazy" decoding="async">
+            <h3 data-i18n="card1Title">Молодіжне служіння</h3>
+            <p data-i18n="card1Text">Зустрічі, спілкування, вивчення Біблії та простір для справжніх розмов.</p>
+          </div>
+
+          <div class="card">
+            <img src="assets/optimized/ministry-homegroup.jpg" alt="Домашні групи" class="card-image" loading="lazy" decoding="async">
+            <h3 data-i18n="card2Title">Домашні групи</h3>
+            <p data-i18n="card2Text">Малі групи для молитви, дружби, підтримки та глибшого життя в спільноті.</p>
+          </div>
+
+          <div class="card">
+            <img src="assets/optimized/ministry-child.jpg" alt="Підліткове служіння" class="card-image" loading="lazy" decoding="async">
+            <h3 data-i18n="card3Title">Підліткове служіння</h3>
+            <p data-i18n="card3Text">Середовище, де підлітки можуть зростати у вірі, довірі й здорових стосунках.</p>
+          </div>
+
+          <div class="card">
+            <img src="assets/optimized/worship-service.jpg" alt="Worship" class="card-image" loading="lazy" decoding="async">
+            <h3>Worship</h3>
+            <p data-i18n="card4Text">Команда поклоніння, яка допомагає церкві зосередитися на Богові під час служіння.</p>
+          </div>
+
+          <div class="card">
+            <img src="assets/optimized/ministry-golden.jpg" alt="Золотий вік" class="card-image" loading="lazy" decoding="async">
+            <h3 data-i18n="card5Title">Золотий вік</h3>
+            <p data-i18n="card5Text">Турботлива спільнота для старшого покоління з молитвою, підтримкою й теплом.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="contact-panel">
+          <div class="section-heading">
+            <p class="section-tag" data-i18n="contactTag">Контакти</p>
+            <h2 data-i18n="contactTitle">Приходь у неділю або напиши нам у соцмережах</h2>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactLocation">Локація</span>
+              <strong data-i18n="contactLocationValue">Полтава, Сковороди 2В</strong>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactPhone">Телефон</span>
+              <strong>066 537 02 88</strong>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactTime">Час служіння</span>
+              <strong data-i18n="contactTimeValue">Щонеділі об 11:00</strong>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a href="https://instagram.com/crc.poltava" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+              </svg>
+            </a>
+            <a href="https://youtube.com/@crc.poltava" target="_blank" rel="noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23 12.01s0-3.02-.39-4.48a3.12 3.12 0 0 0-2.2-2.2C18.95 5 12 5 12 5s-6.95 0-8.41.33a3.12 3.12 0 0 0-2.2 2.2C1 8.99 1 12 1 12s0 3.01.39 4.47a3.12 3.12 0 0 0 2.2 2.2C5.05 19 12 19 12 19s6.95 0 8.41-.33a3.12 3.12 0 0 0 2.2-2.2c.39-1.46.39-4.46.39-4.46ZM10 15.5v-7l6 3.5-6 3.5Z"/>
+              </svg>
+            </a>
+            <a href="https://facebook.com/crchurchpoltava" target="_blank" rel="noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6H16.7V4.8c-.3 0-1.4-.1-2.7-.1-2.6 0-4.5 1.6-4.5 4.7V11H7v3h2.5v8h4Z"/>
+              </svg>
+            </a>
+            <a href="https://tiktok.com/@crc.poltava" target="_blank" rel="noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3c.3 2.3 1.6 4 4 4.6V10a7 7 0 0 1-4-1.2v6.4a5.2 5.2 0 1 1-5.2-5.2c.4 0 .7 0 1 .1v2.7a2.7 2.7 0 1 0 1.7 2.5V3H14Z"/>
+              </svg>
+            </a>
+          </div>
+
+          
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>CRC Poltava</p>
+      <p data-i18n="footerText">Християнська Реформаторська Церква в Полтаві</p>
+    </footer>
+  </div>
+
+  <script src="script.js?v=9"></script>
 </body>
 </html>
